@@ -6,3 +6,6 @@ dist/
 .vercel/
 *.log
 tools/surroundings/osm-cache.json
+
+# internal project template (kept locally, not in the client repo)
+SITE-MAP-TEMPLATE.md
