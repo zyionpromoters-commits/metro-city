@@ -236,7 +236,13 @@ export async function build3D(el, ctx) {
     marks: [...(S.landmarks || []), { text: S.project.name || 'Site', short: '◎ ' + (S.project.name || 'Site'), cls: 'site', x: centre()[0], z: centre()[1], onTap: () => G.home() }],
     near: () => (+map.range || 0) < startRange() * 0.5,
     project: it => project(it.x, it.z),
-    onScreen: R => ({ l: R.l, r: vw() - 30, t: 30, b: vh() - 30 }),
+    // a landmark counts as seen only inside the free area, as in the 3D view: a label under the buttons, the footer or
+    // the side panel gets its arrow too. (Desktop: down to the map buttons; the contact buttons on the right are a
+    // narrow column, not a whole band.)
+    onScreen: R => {
+      const mb = document.getElementById('mapbar')?.getBoundingClientRect();
+      return innerWidth >= 900 && mb?.height ? { ...R, b: Math.max(R.b, mb.top - 8) } : R;
+    },
   }) : null;
   // the opening camera, nudged so the site sits in the middle of the part of the screen not under the panels
   // Slide camera V sideways (same height, angle and zoom) so the site's centre lands at the middle of the free area.
