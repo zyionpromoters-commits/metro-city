@@ -239,9 +239,12 @@ export async function build3D(el, ctx) {
     // a landmark counts as seen only inside the free area, as in the 3D view: a label under the buttons, the footer or
     // the side panel gets its arrow too. (Desktop: down to the map buttons; the contact buttons on the right are a
     // narrow column, not a whole band.)
+    // A label is drawn centred on its point, so one whose point is just right of the side panel is half hidden by it:
+    // its arrow shows until the point is clear of the panel by half a label.
     onScreen: R => {
       const mb = document.getElementById('mapbar')?.getBoundingClientRect();
-      return innerWidth >= 900 && mb?.height ? { ...R, b: Math.max(R.b, mb.top - 8) } : R;
+      if (!(innerWidth >= 900 && mb?.height)) return R;
+      return { ...R, l: R.l > 100 ? R.l + 140 : R.l, b: Math.max(R.b, mb.top - 8) };
     },
   }) : null;
   // the opening camera, nudged so the site sits in the middle of the part of the screen not under the panels

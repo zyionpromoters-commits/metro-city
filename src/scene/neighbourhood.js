@@ -254,7 +254,8 @@ function buildLabels(N, { site, dist }) {
   const put = (name, cls, p, y, o = {}) => {
     taken.push(p);
     const d = dist(...p), t = o.mins ? `${o.mins} min` : mins(d);
-    const text = o.mins ? `${name} · ${t}` : `${name} · ${km(d)}`, tap = o.mins ? text : `${name} · ${t} (${km(d)})`;
+    // (a named landmark shows its travel time on its label too, the same as on its arrow)
+    const text = o.mins || o.showName ? `${name} · ${t}` : `${name} · ${km(d)}`, tap = o.mins ? text : `${name} · ${t} (${km(d)})`;
     const short = o.showName ? `${o.arrowName || name} · ${t}` : t, icon = LICONS[o.icon] || '';
     const shortPhone = o.showName && o.phoneName ? `${o.phoneName} · ${t}` : '';
     const pos = at(p, y), obj = label(text, cls, pos, R * 9);

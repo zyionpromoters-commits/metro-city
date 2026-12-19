@@ -64,6 +64,8 @@ body.map-mode #calib.on { display: block; }
 
 @media (min-width: 900px) {
   #mapbar { left: 404px; right: 12px; bottom: 14px; }
+  /* Google's logo and terms sit in the map's bottom-left corner: the side panel stops above them */
+  body.map-mode #sheet { bottom: 40px; }
   #mapBack { left: calc(404px + (100% - 416px) / 2); bottom: 70px; }
   body.side-hidden #mapBack { left: 50%; }
   body.side-hidden #mapbar { left: 12px; }

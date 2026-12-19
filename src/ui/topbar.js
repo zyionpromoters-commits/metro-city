@@ -16,7 +16,7 @@ export function initTopbar() {
   const P = S.project;
   $('ttlName').textContent = P.name + (P.nameLocal ? ` · ${P.nameLocal}` : '');
   $('ttlSub').textContent = P.approvalLine || '';
-  document.title = P.name || document.title;
+  document.title = P.name ? P.name + (P.promoter ? ` - ${P.promoter}` : '') : document.title;
   if (P.logo !== false) {
     const img = $('logo');
     img.src = import.meta.env.BASE_URL + (P.logo || 'brand/logo-192.png');
