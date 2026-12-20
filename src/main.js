@@ -4,6 +4,7 @@ import './styles/sheet.css';
 import './styles/card.css';
 import './styles/map.css';
 import './styles/promo.css';
+import './styles/tapHint.css';
 import { S, $, on, emit, plot, isDesktop } from './state.js';
 import { loadAll } from './data/load.js';
 import { buildScene } from './scene/index.js';
@@ -23,6 +24,7 @@ import { initActions } from './ui/actions.js';
 import { initHighlights } from './ui/highlights.js';
 import { initLocality } from './ui/locality.js';
 import { initPromo } from './ui/promo.js';
+import { initTapHint } from './ui/tapHint.js';
 import { initSheet, setSheet, peekPx } from './ui/sheet.js';
 import { initCard, showPlot, showCommon, closeCard, plotUrl } from './ui/plotCard.js';
 import { initLeadForm } from './ui/leadForm.js';
@@ -146,6 +148,7 @@ async function boot() {
   if (plot(n)) setTimeout(() => select(n, { fly: true }), 350);
   if (S.qs.get('view') === 'map') setMap(true);
 
+  initTapHint();             // "tap any plot" hand, once the opening view is up
   setTimeout(flushQueue, 2500);   // retry leads that could not be sent on an earlier visit
 }
 

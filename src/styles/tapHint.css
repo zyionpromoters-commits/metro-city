@@ -1,0 +1,25 @@
+/* "Tap any plot to see its details": a hand tapping on a plot in the opening 3D view (src/ui/tapHint.js).
+   #tapHint sits at the plot's point on screen (0 × 0); the fingertip, the ripples and the message hang off it. */
+#tapHint { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 6; pointer-events: none; opacity: 0; transition: opacity .3s; }
+#tapHint.in { opacity: 1; }
+#tapHint .hand { position: absolute; left: -22px; top: -6px; width: 50px; height: 59px; display: block; transform-origin: 22px 6px; animation: thTap 1.6s ease-in-out infinite; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .45)); }
+#tapHint .hand svg { width: 100%; height: 100%; display: block; }
+#tapHint .hand path { fill: #fff; stroke: #3a0a10; stroke-width: .9; stroke-linejoin: round; }
+#tapHint .rip { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid #ffd34d; box-shadow: 0 0 0 2px rgba(58, 10, 16, .35); opacity: 0; animation: thRip 1.6s ease-out infinite; }
+#tapHint .rip.r2 { animation-delay: .18s; }
+#tapHint p { position: absolute; left: 0; bottom: 34px; transform: translateX(calc(-50% + var(--dx, 0px))); margin: 0; white-space: nowrap; text-align: center; background: rgba(58, 10, 16, .94); color: #fff; font-size: 14.5px; font-weight: 700; line-height: 1.3; padding: 8px 14px 7px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); animation: thBob 1.6s ease-in-out infinite; }
+#tapHint p small { display: block; font-size: 12px; font-weight: 600; color: #ffd34d; margin-top: 2px; }
+/* the hand comes down to the plot, presses, and lifts again; the ripples start at the press */
+@keyframes thTap {
+  0%, 100% { transform: translate(14px, 16px) scale(1); }
+  40% { transform: translate(0, 0) scale(1); }
+  52% { transform: translate(0, 0) scale(.86); }
+  64% { transform: translate(0, 0) scale(1); }
+}
+@keyframes thRip {
+  0%, 48% { transform: scale(.3); opacity: 0; }
+  54% { opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes thBob { 0%, 100% { margin-bottom: 0; } 50% { margin-bottom: 4px; } }
+@media (prefers-reduced-motion: reduce) { #tapHint .hand, #tapHint .rip, #tapHint p { animation: none; } #tapHint .rip { opacity: 1; transform: scale(1); } }
