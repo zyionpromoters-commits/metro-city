@@ -23,7 +23,7 @@ export function sizeBand(p) {
 /** CSS colour of a plot in the current colour mode. */
 export function plotColor(p) {
   const C = S.project.colors || {};
-  if (S.mode === 'status') return C.status?.[statusOf(p.n)] || '#6dbf73';
+  if (S.mode === 'status') return C.status?.[statusOf(p.n)] || '#e8b53a';
   if (S.mode === 'size') return (C.size || ['#bcd8ec', '#6fa8d6', '#2f6aa8'])[sizeBand(p)];
   return C.facing?.[facingKey(p)] || '#cccccc';
 }

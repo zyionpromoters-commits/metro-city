@@ -34,6 +34,20 @@ if (project) errors.push(...validateProject(project));
 if (map) warnings.push(...validateMap(map, layout));
 if (status) errors.push(...validateStatus(status, layout));
 
+// plot-sides.json (tools/cad-sides): one figure (or null) per side of each plot's drawn shape
+const sides = read('plot-sides.json', false);
+if (sides && layout?.plots) {
+  const S = sides.sides || {}, byN = new Map(layout.plots.map(p => [String(p.n), p]));
+  const bad = [], unknown = Object.keys(S).filter(n => !byN.has(n));
+  for (const [n, p] of byN) {
+    const v = S[n];
+    if (v == null) continue;
+    if (!Array.isArray(v) || v.length !== p.poly.length || v.some(x => x != null && !(x > 0 && x < 1000))) bad.push(n);
+  }
+  if (unknown.length) warnings.push(`plot-sides.json has plots that are not in the layout: ${unknown.slice(0, 20).join(', ')}`);
+  if (bad.length) warnings.push(`plot-sides.json does not fit the drawn shape of ${bad.length} plot(s), which show drawn lengths instead: ${bad.slice(0, 20).join(', ')}${bad.length > 20 ? ' …' : ''} (layout.json changed? Rebuild with tools/cad-sides)`);
+}
+
 // layout sanity: things the app tolerates but a buyer would notice
 if (layout?.plots) {
   const noRoad = layout.plots.filter(p => !p.roadFt).map(p => p.n);

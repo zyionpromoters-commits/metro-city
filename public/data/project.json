@@ -3,7 +3,7 @@
   "nameLocal": "மெட்ரோ சிட்டி",
   "promoter": "Zyion Promoters",
   "approvalLine": "DTCP Approved Layout",
-  "approvalShort": "DTCP Reg. 287",
+  "approvalShort": "DTCP Reg. 287/2018",
   "place": "Chenchuvadi, Pollachi",
   "addressLocal": "செஞ்சுவாடி ஊராட்சி · பொள்ளாச்சி தெற்கு ஒன்றியம் · பொள்ளாச்சி வட்டம் · கோயம்புத்தூர் மாவட்டம்",
   "lang": "ta",
@@ -30,7 +30,7 @@
     "email": "zyionpromoters@gmail.com",
     "website": "https://www.zyionpromoters.com/",
     "facebook": "https://www.facebook.com/profile.php?id=61595405464530",
-    "instagram": "https://www.instagram.com/sofiasanjeevi?cnvx=MXBjc2h2bHJzZThnMw==",
+    "instagram": "https://www.instagram.com/zyionpromoters?cnvx=MXVzaG0wMHQwamVhag==",
     "office": "1166, Maruvarasi Commercial Complex, 2nd Floor, Chinthamani Bus Stop, Trichy Road, Ramanathapuram, Coimbatore 641045"
   },
   "locality": {
@@ -149,9 +149,9 @@
       "West": "#b07aa1"
     },
     "status": {
-      "available": "#6dbf73",
-      "booked": "#f2c14e",
-      "sold": "#e0605a"
+      "available": "#e8b53a",
+      "booked": "#2f6fb5",
+      "sold": "#8b5a2b"
     },
     "size": ["#bcd8ec", "#6fa8d6", "#2f6aa8"],
     "commonUse": {
@@ -164,7 +164,7 @@
   "scene": {
     "arch": {
       "sign": "METRO CITY",
-      "subSign": "DTCP Reg. 287 · Zyion Promoters",
+      "subSign": "DTCP Reg. 287/2018 · Zyion Promoters",
       "pillarLeft": "#7b1420",
       "pillarRight": "#7b1420",
       "beam": "#f6b80d",
@@ -226,7 +226,8 @@
             ["Union / Taluk", "Pollachi South / Pollachi"],
             ["District", "Coimbatore, Tamil Nadu"],
             ["Survey Nos.", "450 (part), 458 (part), 460, 461, 462, 463, 465, 484 (part)"],
-            ["Approval", "DTCP Coimbatore Region – regularisation of an existing layout, No. 287"],
+            ["Approval", "DTCP Coimbatore Region – regularisation of an existing layout, No. 287/2018"],
+            ["RERA No.", "8333/2022"],
             ["Reference", "DTCP/L/0073508 · File 1875"]
           ]
         },

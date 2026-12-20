@@ -9,3 +9,6 @@ tools/surroundings/osm-cache.json
 
 # internal project template (kept locally, not in the client repo)
 SITE-MAP-TEMPLATE.md
+
+# the client's CAD plan PDF used by tools/cad-sides (not published)
+tools/cad-sides/work/

@@ -1,8 +1,8 @@
 // Plot card (and the common-use card): details, Enquire on WhatsApp (via the lead form), Share.
 import { S, $, esc, plot, statusOf, emit } from '../state.js';
 import { statusName } from '../data/status.js';
-import { areaText, ft, fmt1, fill } from '../data/units.js';
-import { sideLengthsFt } from '../scene/highlight.js';
+import { areaText, fill } from '../data/units.js';
+import { sideTexts, frontText } from '../data/sides.js';
 import { sendSkip } from '../analytics/leads.js';
 
 const body = document.body;
@@ -36,9 +36,10 @@ export function showPlot(n) {
   const rows = [];
   if (S.hasStatus) rows.push(['Status', `<span class="stp" style="background:${esc(C[st] || '#ddd')}">${esc(statusName(n))}</span>`]);
   rows.push(['Area (approx.)', esc(areaText(p.area, p.areaSqft))]);
-  rows.push(['Sides (ft)', esc(sideLengthsFt(p).join(' × '))]);
+  rows.push(['Sides (ft)', esc(sideTexts(p).join(' × '))]);
   rows.push(['Facing', esc(facingList(p).join(', ') || '—')]);
-  if (p.front[0] > 0) rows.push(['Main frontage', `≈ ${fmt1(ft(p.front[0]))} ft`]);
+  const fr = frontText(p);
+  if (fr) rows.push(['Main frontage', `${fr.exact ? '' : '≈ '}${fr.text} ft`]);
   rows.push(['Abutting road', esc(roadText(p))]);
   $('cTab').innerHTML = rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
   $('cWaText').textContent = sold ? 'Ask about similar plots' : 'Enquire on WhatsApp';
