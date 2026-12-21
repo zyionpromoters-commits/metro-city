@@ -48,6 +48,23 @@ if (sides && layout?.plots) {
   if (bad.length) warnings.push(`plot-sides.json does not fit the drawn shape of ${bad.length} plot(s), which show drawn lengths instead: ${bad.slice(0, 20).join(', ')}${bad.length > 20 ? ' …' : ''} (layout.json changed? Rebuild with tools/cad-sides)`);
 }
 
+// plot-sheet.json (tools/plot-sheet): the client's sides and area for available plots
+const sheet = read('plot-sheet.json', false);
+if (sheet && layout?.plots) {
+  const F = sheet.plots || {}, byN = new Map(layout.plots.map(p => [String(p.n), p])), st = status || {};
+  const unknown = [], bad = [], notAvail = [];
+  for (const [n, v] of Object.entries(F)) {
+    const p = byN.get(n);
+    if (!p) { unknown.push(n); continue; }
+    if (!Array.isArray(v.sides) || !v.sides.length || v.sides.some(x => !(x > 0)) || !(v.sqft > 0) || (v.edges && v.edges.length !== p.poly.length)) bad.push(n);
+    const s = String(st[n] || 'available').toLowerCase();
+    if (s !== 'available') notAvail.push(`${n} (${s})`);
+  }
+  if (unknown.length) warnings.push(`plot-sheet.json has plots that are not in the layout: ${unknown.slice(0, 20).join(', ')}`);
+  if (bad.length) warnings.push(`plot-sheet.json: ${bad.length} plot(s) have unusable sides or area and show the drawing's figures: ${bad.slice(0, 20).join(', ')}`);
+  if (notAvail.length) warnings.push(`plot-sheet.json: ${notAvail.length} plot(s) are booked or sold in plot-status.json, so the sheet's figures are not shown for them: ${notAvail.slice(0, 20).join(', ')}`);
+}
+
 // layout sanity: things the app tolerates but a buyer would notice
 if (layout?.plots) {
   const noRoad = layout.plots.filter(p => !p.roadFt).map(p => p.n);

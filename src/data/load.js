@@ -1,6 +1,6 @@
 // Loads and checks the data files in public/data/ (surroundings.json is optional).
 import { validateLayout, validateProject, validateMap } from './validate.js';
-import { attachPlanSides } from './sides.js';
+import { attachPlanSides, attachSheet } from './sides.js';
 
 const BASE = import.meta.env.BASE_URL + 'data/';
 
@@ -28,15 +28,16 @@ export async function loadStatus() {
 }
 
 export async function loadAll() {
-  const [layout, project, map, status, nearby, sides] = await Promise.all([
+  const [layout, project, map, status, nearby, sides, sheet] = await Promise.all([
     getJSON('layout.json'),
     getJSON('project.json'),
     getJSON('map.json').catch(err => { console.warn('[map]', err.message); return {}; }),
     loadStatus(),
     getJSON('surroundings.json').catch(() => null),      // real neighbourhood (tools/surroundings); optional
     getJSON('plot-sides.json').catch(() => null),        // side figures from the CAD plan (tools/cad-sides); optional
+    getJSON('plot-sheet.json').catch(() => null),        // the client's sheet, final for available plots (tools/plot-sheet); optional
   ]);
-  if (Array.isArray(layout?.plots)) attachPlanSides(layout.plots, sides);
+  if (Array.isArray(layout?.plots)) { attachPlanSides(layout.plots, sides); attachSheet(layout.plots, sheet, status); }
   const mapWarn = validateMap(map, layout);
   if (mapWarn.length) console.warn('[map] ' + mapWarn.join('\n'));
   const errs = [...validateLayout(layout), ...validateProject(project)];

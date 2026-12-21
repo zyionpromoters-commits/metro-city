@@ -35,7 +35,7 @@ export function showPlot(n) {
   const C = P.colors?.status || {};
   const rows = [];
   if (S.hasStatus) rows.push(['Status', `<span class="stp" style="background:${esc(C[st] || '#ddd')}">${esc(statusName(n))}</span>`]);
-  rows.push(['Area (approx.)', esc(areaText(p.area, p.areaSqft))]);
+  rows.push(['Area (approx.)', esc(areaText(p.area, p.areaSqft, p.areaCent))]);
   rows.push(['Sides (ft)', esc(sideTexts(p).join(' × '))]);
   rows.push(['Facing', esc(facingList(p).join(', ') || '—')]);
   const fr = frontText(p);

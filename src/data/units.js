@@ -11,8 +11,12 @@ const IN = new Intl.NumberFormat('en-IN');
 export const fmtInt = v => IN.format(Math.round(v));
 export const fmt1 = v => (Math.round(v * 10) / 10).toFixed(1);
 
-/** "1,334 sq.ft · 3.06 cents" for an area in m² (or an explicit sq.ft override). */
-export function areaText(m2, sqftOverride) {
+const IN2 = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
+
+/** "1,334 sq.ft · 3.06 cents" for an area in m². With the client's figures (plot-sheet.json) they are shown as
+ *  given: "1,691.25 sq.ft · 3.883 cents". */
+export function areaText(m2, sqftOverride, centOverride) {
+  if (sqftOverride != null && centOverride != null) return `${IN2.format(sqftOverride)} sq.ft · ${centOverride} cents`;
   const s = sqftOverride ?? sqft(m2);
   return `${fmtInt(s)} sq.ft · ${(s / SQFT_PER_CENT).toFixed(2)} cents`;
 }

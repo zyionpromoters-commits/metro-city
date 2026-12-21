@@ -12,3 +12,12 @@ SITE-MAP-TEMPLATE.md
 
 # the client's CAD plan PDF used by tools/cad-sides (not published)
 tools/cad-sides/work/
+# the client's plot sheet download used by tools/plot-sheet
+tools/plot-sheet/work/
+
+# Office lock files (created while a workbook is open in Excel)
+~$*
+
+# spreadsheets (client data and review reports) stay local
+*.xlsx
+*.xls

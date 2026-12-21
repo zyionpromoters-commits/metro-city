@@ -33,6 +33,7 @@ Useful addresses:
 | `map.json` | GPS of boundary corners, map type, ground height grid. No API key here | By hand or with `?calibrate` |
 | `plot-status.json` | `"plot number": "sold" \| "booked"` (missing = available) | Sales team, often |
 | `plot-sides.json` | The side lengths written on the CAD plan, one per side of each plot's drawn shape (`null` = no figure on the plan: the drawn length, rounded to ½ ft, is shown). The plot card, the 3D side labels and the main frontage show these; the drawing and the areas are not changed. Optional | Rebuilt with `tools/cad-sides/build.mjs` from the plan PDF |
+| `plot-sheet.json` | The client's plot sheet, for the plots it marks Available: sides, area in sq.ft and cents. For those plots it is final and replaces the CAD figures and the drawn area on the card and the 3D labels (only while the plot is available in `plot-status.json`). The drawing is not changed. Optional | Rebuilt with `tools/plot-sheet/build.mjs` from the sheet downloaded as CSV |
 | `surroundings.json` | The real neighbourhood for the 3D view: wind turbines, roads, railway, power lines, water, village names (OpenStreetMap). Optional | Rebuilt with `tools/surroundings/` |
 
 ### Updating plot status
