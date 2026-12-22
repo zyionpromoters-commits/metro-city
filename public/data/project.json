@@ -102,7 +102,8 @@
         "icon": "work",
         "h": "Work nearby",
         "items": [
-          ["VVDN Technologies", "900 m"]
+          ["VVDN Technologies", "900 m"],
+          ["Premier Mills", "3.6 km"]
         ]
       }
     ],
@@ -143,10 +144,10 @@
     "highlight": "#f6b80d",
     "loading": "#3a0a10",
     "facing": {
-      "North": "#4e79a7",
+      "North": "#9aa0a6",
       "South": "#f28e2b",
       "East": "#59a14f",
-      "West": "#b07aa1"
+      "West": "#e377c2"
     },
     "status": {
       "available": "#e8b53a",
@@ -186,6 +187,7 @@
     "hide": ["Poolankinar"],
     "items": [
       { "name": "VVDN Technologies", "lat": 10.607601, "lng": 77.148995, "icon": "it", "mins": 2, "showName": true },
+      { "name": "Premier Mills", "lat": 10.576495, "lng": 77.17892, "icon": "it", "showName": true },
       { "name": "Wisdom School of Management", "phoneName": "Wisdom", "lat": 10.614241, "lng": 77.163078, "icon": "college", "showName": true },
       { "name": "Kamalam College of Arts & Science", "phoneName": "Kamalam", "lat": 10.614506, "lng": 77.174865, "icon": "college", "showName": true },
       { "name": "Gomangalampudur Toll Plaza", "arrowName": "Toll Plaza", "lat": 10.617649, "lng": 77.156515, "icon": "toll", "showName": true },

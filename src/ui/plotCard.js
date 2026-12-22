@@ -34,7 +34,8 @@ export function showPlot(n) {
   $('cSub').textContent = [facingList(p)[0] ? `${facingList(p)[0]} facing` : '', corner ? 'Corner plot' : '', P.approvalShort || ''].filter(Boolean).join(' · ');
   const C = P.colors?.status || {};
   const rows = [];
-  if (S.hasStatus) rows.push(['Status', `<span class="stp" style="background:${esc(C[st] || '#ddd')}">${esc(statusName(n))}</span>`]);
+  // Sold: white text on red in the card (the plot on the map keeps its status colour)
+  if (S.hasStatus) rows.push(['Status', sold ? `<span class="stp sold">${esc(statusName(n))}</span>` : `<span class="stp" style="background:${esc(C[st] || '#ddd')}">${esc(statusName(n))}</span>`]);
   rows.push(['Area (approx.)', esc(areaText(p.area, p.areaSqft, p.areaCent))]);
   rows.push(['Sides (ft)', esc(sideTexts(p).join(' × '))]);
   rows.push(['Facing', esc(facingList(p).join(', ') || '—')]);
